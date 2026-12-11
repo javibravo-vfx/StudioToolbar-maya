@@ -32,7 +32,7 @@ e.g.  T:\VFX-MOR\010\MOR_010_0010\3D\6_animation\1_projects\MOR_010_0010_animati
 | **SHOT NAME** | Names renders after the dropdowns instead of the scene. |
 | **RESET** | File rules back to Maya's defaults. |
 | **Status** | Last action, fixed width · click for the history (click a line to copy its path). |
-| **⚙** | Pipeline Setup, shared with Max, Houdini and Blender. |
+| **⚙** | Pipeline Setup (Project · Departments · Tasks · Output), shared with Max, Houdini, Blender and Nuke. |
 
 ### PATHS
 
@@ -106,7 +106,7 @@ folder that holds the `VFX-XXX` projects — it's never written to the shared co
 modules/StudioToolbar.mod      Maya module (adds scripts/ to the Python path)
 scripts/studiotoolbar_maya.py  toolbar, docking, PATHS, SET RENDER, shelf installer
 scripts/stm_pipeline.py        shared pipeline rules (same module as Houdini / Blender)
-scripts/stm_qt.py              shared Qt look + Pipeline Setup dialog (same as Houdini)
+scripts/stm_qt.py              shared Qt look + Pipeline Setup dialog (same in every toolbar)
 dev/test_maya.py               tests without Maya: fake maya.cmds + real PySide6
 dev/make_tree.py               fake pipeline folder tree for the tests
 ```

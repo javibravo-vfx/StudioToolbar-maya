@@ -46,7 +46,7 @@ _add_core_path()
 import stm_pipeline as P
 import stm_qt as Q
 
-VERSION      = "0.1.11"
+VERSION      = "0.2.0"
 SCENE_EXTS   = (".ma", ".mb")
 WC_NAME      = "StudioToolbarWorkspaceControl"
 FILEINFO_KEY = "stm_paths"
