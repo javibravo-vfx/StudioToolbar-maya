@@ -64,6 +64,7 @@ QtWidgets.QMessageBox.question = staticmethod(lambda *a, **k: QtWidgets.QMessage
 QtWidgets.QMessageBox.warning = staticmethod(lambda *a, **k: QtWidgets.QMessageBox.Ok)
 
 import studiotoolbar_maya as M
+import stm_pipeline as _P; _P.PIPELINE_DEFAULTS["project_prefix"] = "VFX-"   # the test tree uses Wanka's prefix
 P, Q = M.P, M.Q
 ok = 0
 def check(c, msg):
@@ -72,7 +73,8 @@ def check(c, msg):
 fwd = lambda p: p.replace("\\", "/")
 
 w = M.StudioToolbarMaya(); w.resize(1600, 34); w.show(); app.processEvents()
-check(w.project_cb.count() == 3 and w.shot_cb.count() == 3, "dropdowns filled")
+check(w.project_cb.count() == 3 and w.shot_cb.count() == 4, "dropdowns filled")
+check("notashot" in [w.shot_cb.itemText(i) for i in range(w.shot_cb.count())], "default filters list every folder")
 check(S["ws"] == fwd(os.path.join(root, "VFX-MOR", "3D")), ("project = workspace 3D", S["ws"]))
 check(os.path.isfile(os.path.join(root, "VFX-MOR", "3D", "workspace.mel")), "workspace.mel written")
 
